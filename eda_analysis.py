@@ -1,7 +1,7 @@
 """
 Retail Sales – Exploratory Data Analysis
 -----------------------------------------
-Loads data/retail_sales.csv, cleans it, answers six business questions,
+Loads and validates data/retail_sales.csv, explores key business questions,
 and saves chart PNGs to the charts/ directory.
 
 Run after generate_data.py:
