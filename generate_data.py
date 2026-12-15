@@ -62,6 +62,7 @@ def random_date(start, end):
     return start + timedelta(day_offset)
 
 rows = []
+customer_segments = {}
 for i in range(1, TOTAL_ROWS + 1):
     category = random.choices(
         list(PRODUCTS.keys()), weights=[0.30, 0.25, 0.45]
@@ -74,8 +75,10 @@ for i in range(1, TOTAL_ROWS + 1):
     revenue    = round(unit_price * quantity * (1 - discount), 2)
     profit     = round(revenue * CATEGORY_MARGINS[category], 2)
     region     = random.choice(REGIONS)
-    segment    = random.choice(SEGMENTS)
     cust_id    = f"CUST-{random.randint(1000, 1199):04d}"
+    if cust_id not in customer_segments:
+        customer_segments[cust_id] = random.choice(SEGMENTS)
+    segment = customer_segments[cust_id]
     order_date = random_date(START, END)
 
     rows.append({
@@ -93,8 +96,10 @@ for i in range(1, TOTAL_ROWS + 1):
         "profit":          profit,
     })
 
-out = os.path.join(os.path.dirname(__file__), "data", "retail_sales.csv")
-with open(out, "w", newline="") as f:
+data_dir = os.path.join(os.path.dirname(__file__), "data")
+os.makedirs(data_dir, exist_ok=True)
+out = os.path.join(data_dir, "retail_sales.csv")
+with open(out, "w", newline="", encoding="utf-8") as f:
     writer = csv.DictWriter(f, fieldnames=rows[0].keys())
     writer.writeheader()
     writer.writerows(rows)
