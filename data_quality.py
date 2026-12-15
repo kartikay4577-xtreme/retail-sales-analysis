@@ -67,7 +67,10 @@ def validate_and_clean(data):
         cleaned["unit_price"] * cleaned["quantity"]
         * (1 - cleaned["discount"])
     )
-    if not (expected_revenue.round(2) == cleaned["revenue"].round(2)).all():
+    # Revenue is stored to two decimal places. Allow half a cent of rounding
+    # difference because the generator uses Python's round() on binary floats.
+    rounding_difference = (expected_revenue - cleaned["revenue"]).abs()
+    if (rounding_difference > 0.0051).any():
         raise ValueError("revenue does not match price × quantity × (1 - discount).")
 
     return cleaned.sort_values("order_date").reset_index(drop=True)
