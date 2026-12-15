@@ -14,6 +14,7 @@ import pandas as pd
 import matplotlib.pyplot as plt
 import matplotlib.ticker as mticker
 import seaborn as sns
+from data_quality import validate_and_clean
 
 # ── paths ────────────────────────────────────────────────────────────────────
 BASE   = os.path.dirname(os.path.abspath(__file__))
@@ -34,7 +35,8 @@ print("=" * 60)
 print("RETAIL SALES — EXPLORATORY DATA ANALYSIS")
 print("=" * 60)
 
-df = pd.read_csv(DATA, parse_dates=["order_date"])
+df = pd.read_csv(DATA)
+df = validate_and_clean(df)
 
 print(f"\n[1] Dataset shape : {df.shape[0]:,} rows × {df.shape[1]} columns")
 print(f"    Date range    : {df['order_date'].min().date()}  →  {df['order_date'].max().date()}")
