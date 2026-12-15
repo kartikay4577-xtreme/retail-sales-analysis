@@ -1,71 +1,214 @@
-# Retail Sales Analysis – Exploratory Data Analysis
+This project is about exploring retail sales data using Python and SQL. I built it to practice working with datasets, writing analytical SQL queries, finding patterns in sales, and presenting the results through visualizations.
 
-An end-to-end data analytics project covering data generation, cleaning, SQL-based querying,
-Python EDA, and chart-based reporting on a 2,000-row synthetic retail sales dataset.
+The analysis uses 2,000 synthetic retail sales records from 2023. It focuses on understanding which product categories and regions generate the most revenue, how sales change over the year, and how profitability varies across customer segments and discount levels.
 
 ## Tools & Technologies
-Python (Pandas, Matplotlib, Seaborn) · SQL · Excel-compatible CSV
+
+- **Python** – Main programming language
+- **Pandas** – Data loading, validation, grouping, and analysis
+- **SQL** – Querying and analyzing sales data
+- **Matplotlib** – Creating charts
+- **Seaborn** – Data visualization
+- **CSV** – Dataset storage
 
 ## Project Structure
 
-```
+```text
 retail-sales-analysis/
+│
 ├── data/
-│   └── retail_sales.csv       # Generated dataset (2,000 rows, 12 columns)
-├── charts/                    # Output charts (PNG)
-├── generate_data.py           # Synthetic data generator
-├── eda_analysis.py            # Full EDA: cleaning, analysis, charts
-├── queries.sql                # 8 analytical SQL queries
-└── requirements.txt
+│   └── retail_sales.csv
+│
+├── charts/
+│   ├── 1_monthly_revenue_trend.png
+│   ├── 2_revenue_by_category.png
+│   ├── 3_revenue_by_region.png
+│   ├── 4_segment_revenue_profit.png
+│   └── 5_discount_impact_on_profit.png
+│
+├── generate_data.py
+├── eda_analysis.py
+├── queries.sql
+├── requirements.txt
+├── .gitignore
+└── README.md
 ```
 
-## Dataset
+## Dataset Overview
+
+The dataset is generated using Python and contains 2,000 retail sales records.
+
+| Detail | Description |
+|---|---|
+| Total records | 2,000 |
+| Total columns | 12 |
+| Time period | January – December 2023 |
+| Product categories | Technology, Furniture, Office Supplies |
+| Regions | North, South, East, West |
+| Customer segments | Consumer, Corporate, Home Office |
+| Discount levels | 0%, 10%, 20% |
+
+### Columns in the Dataset
 
 | Column | Description |
 |---|---|
 | order_id | Unique order identifier |
-| order_date | Date of purchase (2023-01-01 – 2023-12-31) |
-| customer_id | Customer reference |
-| customer_segment | Consumer / Corporate / Home Office |
-| region | North / South / East / West |
-| product_category | Technology / Furniture / Office Supplies |
-| product_name | Product sub-category name |
-| quantity | Units ordered (1–5) |
-| unit_price | Price per unit (USD) |
-| discount | Discount applied (0%, 10%, 20%) |
-| revenue | Net revenue after discount |
-| profit | Profit based on category margin |
+| order_date | Date of purchase |
+| customer_id | Customer identifier |
+| customer_segment | Type of customer |
+| region | Sales region |
+| product_category | Product category |
+| product_name | Product or sub-category name |
+| quantity | Number of units ordered |
+| unit_price | Price per unit |
+| discount | Discount applied |
+| revenue | Revenue after discount |
+| profit | Profit calculated using category-specific margins |
 
-## How to Run
+**Note:** This is a synthetic dataset, not actual company or customer transaction data. Product margins and monthly seasonality are predefined in the data-generation script. The results are intended for practicing data analysis.
 
-```bash
-# 1. Install dependencies
-pip install -r requirements.txt
+## What I Worked On
 
-# 2. Generate the dataset
-python generate_data.py
+### 1. Data Generation and Validation
 
-# 3. Run the EDA (saves 5 charts to charts/)
-python eda_analysis.py
-```
+- Created a dataset of 2,000 records using Python.
+- Used different product categories, regions, customer segments, prices, and discount levels.
+- Loaded the CSV file using Pandas.
+- Checked the dataset's dimensions, date range, missing values, and duplicate records.
+- Created additional month-related columns for time-based analysis.
 
-The SQL queries in `queries.sql` can be run against the CSV imported into any SQL tool
-(DB Browser for SQLite, DBeaver, or directly in PostgreSQL/MySQL).
+### 2. Exploratory Data Analysis
+
+I used Pandas to explore different aspects of the dataset, including:
+
+- Overall revenue statistics, including mean, median, minimum, and maximum.
+- Monthly revenue trends and month-over-month growth.
+- Revenue comparison across product categories.
+- Regional sales performance.
+- Revenue and profit comparison across customer segments.
+- Average profit at different discount levels.
+
+### 3. SQL Analysis
+
+I wrote eight SQL queries to answer different business questions.
+
+| Query | Analysis |
+|---|---|
+| Q1 | Revenue, profit, order count, and profit margin by category |
+| Q2 | Monthly revenue trends and month-over-month growth |
+| Q3 | Regional performance and revenue contribution |
+| Q4 | Customer segment performance and average order value |
+| Q5 | Average profit across discount levels |
+| Q6 | Top 10 customers by revenue |
+| Q7 | Best-selling products by quantity and revenue |
+| Q8 | Category-wise revenue breakdown across regions |
+
+The queries use aggregations, `GROUP BY`, subqueries, conditional aggregation, CTEs, and the `LAG()` window function.
+
+The monthly date-formatting expression in Q2 uses SQLite's `strftime()` function. Other database systems may require a different date-formatting expression.
+
+## Visualizations
+
+I created five charts using Matplotlib and Seaborn to make the analysis easier to understand.
+
+### 1. Monthly Revenue Trend
+
+![Monthly Revenue Trend](charts/1_monthly_revenue_trend.png)
+
+Shows how revenue changes across the twelve months and highlights month-to-month variations.
+
+### 2. Revenue by Product Category
+
+![Revenue by Category](charts/2_revenue_by_category.png)
+
+Compares the revenue generated by Technology, Furniture, and Office Supplies.
+
+### 3. Revenue by Region
+
+![Revenue by Region](charts/3_revenue_by_region.png)
+
+Compares sales performance across the four regions.
+
+### 4. Revenue and Profit by Customer Segment
+
+![Segment Revenue and Profit](charts/4_segment_revenue_profit.png)
+
+Helps compare the contribution of Consumer, Corporate, and Home Office customers.
+
+### 5. Discount Impact on Profit
+
+![Discount Impact on Profit](charts/5_discount_impact_on_profit.png)
+
+Compares average profit per order across the available discount levels.
 
 ## Key Findings
 
-- **Technology** is the highest-revenue category, contributing **59.5%** of total annual revenue ($508K of $854K).
-- **December** was the peak sales month ($106K) — **195% higher** than January ($36K), revealing strong year-end seasonality.
-- **South** region led all four regions in total revenue; **East** was the lowest performer.
-- **Corporate** segment generated the most revenue ($302K); all three segments had similar profit margins (~22–23%).
-- Applying a **20% discount reduces average profit by 29%** per order ($106 → $75), with no significant uplift in order volume to compensate.
+Here are some of the patterns identified during the analysis:
 
-## Charts
+- **Technology** generated the highest revenue, contributing approximately 59.5% of total revenue (around $508K out of $854K).
+- **December** recorded the highest monthly revenue at approximately $106K, while January had the lowest at around $36K.
+- The **South** region generated the highest revenue among the four regions, while East generated the lowest.
+- The **Corporate** segment contributed the highest revenue, approximately $302K.
+- Average profit per order was approximately $106 with no discount and $75 with a 20% discount.
 
-| Chart | Business Question |
-|---|---|
-| `1_monthly_revenue_trend.png` | How did sales change across the year? |
-| `2_revenue_by_category.png` | Which category drives the most revenue? |
-| `3_revenue_by_region.png` | Which regions are top / bottom performers? |
-| `4_segment_revenue_profit.png` | Which customer segment generates the most value? |
-| `5_discount_impact_on_profit.png` | Do discounts hurt margins? |
+These findings describe patterns in the generated dataset. They should not be treated as real-world retail market conclusions or proof that discounts alone caused a change in profitability.
+
+## How to Run the Project
+
+### Step 1: Clone the repository
+
+```bash
+git clone https://github.com/kartikay4577-xtreme/retail-sales-analysis.git
+cd retail-sales-analysis
+```
+
+### Step 2: Install the required libraries
+
+```bash
+pip install -r requirements.txt
+```
+
+### Step 3: Generate the dataset
+
+```bash
+python generate_data.py
+```
+
+### Step 4: Run the analysis
+
+```bash
+python eda_analysis.py
+```
+
+The script prints the analysis and key findings in the terminal and saves five charts inside the `charts/` directory.
+
+### Step 5: Run the SQL queries
+
+Import `data/retail_sales.csv` into a SQLite database as a table named `retail_sales`.
+
+Then execute the queries from `queries.sql` using a SQL client such as DB Browser for SQLite or DBeaver.
+
+## What I Learned
+
+While working on this project, I got practical experience with:
+
+- Working with CSV datasets using Pandas.
+- Exploring and validating data before analysis.
+- Writing SQL queries to answer business questions.
+- Using aggregations, subqueries, CTEs, and window functions.
+- Analyzing revenue, profit, and sales trends.
+- Creating visualizations to communicate findings.
+
+## Author
+
+**Kartikay Yadav**
+
+GitHub: [kartikay4577-xtreme](https://github.com/kartikay4577-xtreme)
+
+Project Repository: [Retail Sales Analysis](https://github.com/kartikay4577-xtreme/retail-sales-analysis)
+
+
+
+
+
+
