@@ -44,6 +44,14 @@ class ValidateAndCleanTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, "revenue"):
             validate_and_clean(invalid)
 
+    def test_valid_half_cent_rounding_is_accepted(self):
+        rounded = self.data.copy()
+        rounded.loc[0, "quantity"] = 5
+        rounded.loc[0, "unit_price"] = 19.07
+        rounded.loc[0, "discount"] = 0.10
+        rounded.loc[0, "revenue"] = 85.81
+        self.assertEqual(len(validate_and_clean(rounded)), 1)
+
     def test_missing_required_column_is_rejected(self):
         invalid = self.data.drop(columns=["profit"])
         with self.assertRaisesRegex(ValueError, "Missing required columns"):
